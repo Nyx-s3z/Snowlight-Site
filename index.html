@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowlight: let it snow on your Mac</title>
+<meta name="description" content="Snowlight lays soft snow over your Mac desktop. It settles on your windows, slides off when you move them, and you can throw it and build snowmen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4e6fa"/></linearGradient></defs></svg>
+<canvas id="snow"></canvas>
+<div class="sw" id="sw" role="group" aria-label="Snow color">Snow
+<button style="background:#fff" data-c="#ffffff,#cfe6ff" aria-label="White snow"></button><button style="background:#bfe6ff" data-c="#bfe6ff,#7fc4f2" aria-label="Ice blue snow"></button><button style="background:#ffd6e8" data-c="#ffd6e8,#f2a7c8" aria-label="Pink snow"></button><button style="background:#ffe9a8" data-c="#ffe9a8,#f2c94c" aria-label="Gold snow"></button><button style="background:#c8ffd9" data-c="#c8ffd9,#7fe3a3" aria-label="Mint snow"></button><button style="background:#d9c8ff" data-c="#d9c8ff,#a58cf2" aria-label="Lavender snow"></button></div>
+<nav><b>❄️ Snowlight</b><div><a href="#demo">Demo</a><a href="#features">Features</a><a href="#faq">FAQ</a><a class="btn" href="#download" style="margin:0;padding:8px 18px">Download</a></div></nav>
+
+<header class="hero">
+<svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1440"/><stop offset=".55" stop-color="#2c4aa0"/><stop offset=".85" stop-color="#c47fa8"/><stop offset="1" stop-color="#f4b79a"/></linearGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#fff3c8"/><stop offset="1" stop-color="rgba(255,243,200,0)"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="rgba(255,210,122,0)"/></radialGradient>
+<g id="pine"><path d="M0 -70 L22 -30 L10 -30 L28 0 L-28 0 L-10 -30 L-22 -30Z" fill="#12214f"/><path d="M0 -70 L10 -52 Q0 -48 -10 -52Z M-4 -30 Q0 -26 10 -30 L4 -24Z" fill="#e8f3ff"/></g></defs>
+<rect width="1200" height="760" fill="url(#sky)"/><g id="stars"></g>
+<circle cx="930" cy="190" r="120" fill="url(#moon)"/>
+<path d="M0 560 L140 450 L260 530 L420 400 L560 520 L700 430 L860 540 L1010 440 L1200 540 V760 H0Z" fill="#33498f"/>
+<path d="M0 620 Q200 560 380 610 T760 600 T1200 590 V760 H0Z" fill="#dcecfb"/>
+<g transform="translate(120,640)"><use href="#pine" transform="scale(1.3)"/><use href="#pine" x="70" y="20"/><use href="#pine" x="-60" y="30" transform="scale(.8)"/></g>
+<g transform="translate(1010,650)"><use href="#pine" transform="scale(1.5)"/><use href="#pine" x="-80" y="18"/><use href="#pine" x="90" y="24" transform="scale(.9)"/></g>
+<path d="M0 680 Q260 630 520 672 T1200 650 V760 H0Z" fill="#f2f8ff"/>
+<g transform="translate(560,640)"><rect x="-70" y="-40" width="140" height="60" fill="#3a2a3e"/><path d="M-84 -38 L0 -92 L84 -38Z" fill="#eef6ff"/><rect x="40" y="-86" width="16" height="30" fill="#3a2a3e"/><rect x="-24" y="-22" width="34" height="30" fill="url(#glow)"/><rect x="-18" y="-18" width="22" height="22" fill="#ffd27a"/><path d="M-70 20 Q0 4 70 20Z" fill="#eef6ff"/></g>
+</svg>
+<div class="in">
+<h1>Let it snow on your Mac.</h1>
+<p>Soft snow drifts over your desktop, settles on the tops of your windows, and slides off when you move them. Scoop it up, throw it, and build a snowman.</p>
+<a class="btn" id="hero-dmg" href="#download">Download for Mac</a><a class="btn alt" href="#demo">See it in action</a>
+<div class="facts">Prototype 0.1. macOS 15 or later.</div>
+</div></header>
+
+<section id="demo" class="ctr"><h2>Your desktop, before and after.</h2><p class="sub">Drag the handle. Left is your Mac as it is today. Right is the same desktop with Snowlight running.</p>
+<div class="ba" id="ba" style="--p:50"><div class="layer" id="before"></div><div class="layer after" id="after"></div>
+<span class="tagl" style="left:14px">Before</span><span class="tagl" style="right:14px">After</span>
+<div class="knob"></div><input type="range" min="2" max="98" value="50" aria-label="Compare before and after"></div></section>
+
+<section id="features"><h2>Small things that make it feel real.</h2><p class="sub">Snow that knows where your windows are, and does something when you touch it.</p>
+<div class="grid">
+<div class="card"><div class="ico">🪟</div><h3>It lands on your windows</h3><p>Snow gathers along the top edge of every window you can see, in soft drifts that thin out at the corners. Windows in front hide the snow on windows behind.</p></div>
+<div class="card"><div class="ico">🫨</div><h3>Move a window, shake it off</h3><p>Drag a window and its snow tumbles off the edge and falls away.</p></div>
+<div class="card"><div class="ico">🏔️</div><h3>Drifts along the bottom</h3><p>Fallen snow builds up along the bottom of your desktop, kept low so it never gets in your way.</p></div>
+<div class="card"><div class="ico">🖥️</div><h3>Gets out of the way</h3><p>Maximize a window or go fullscreen and the snow disappears. Come back to your desktop and it returns.</p></div>
+<div class="card"><div class="ico">👆</div><h3>Clicks go straight through</h3><p>Your apps work as normal. Snowlight only catches the mouse when you reach for a flake or a snowball, and never takes focus or your keyboard.</p></div>
+<div class="card"><div class="ico">✋</div><h3>Grab it and throw it</h3><p>Pick up a falling flake and fling it across the screen. It drifts back into the fall.</p></div>
+<div class="card"><div class="ico">❄️</div><h3>Lives in your menu bar</h3><p>One click to turn the snow off or on, make it light or heavy, or sweep it all away. Snowlight remembers your choice.</p></div>
+</div></section>
+
+<section id="snowman"><div class="split"><div><h2>Build a snowman.</h2><p class="sub" style="margin-bottom:0">Scoop snow off the pile, roll it bigger, and stack three. They snap together, and you can pick the whole snowman up and move it.</p>
+<ol class="steps"><li><b>Scoop.</b> Hold Option and drag on a pile of snow to pull out a snowball.</li><li><b>Roll.</b> Keep dragging it through snow to make it grow. Make three, each smaller than the last.</li><li><b>Stack.</b> Drop the middle ball on the big one, then the small one on top. They snap on and the snowman gets a face.</li></ol></div>
+<div class="art"><svg viewBox="0 0 300 330" role="img" aria-label="A snowman with a carrot nose, buttons and stick arms"><defs><radialGradient id="b1" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7dcf5"/></radialGradient></defs>
+<path d="M0 290 Q150 262 300 290 V330 H0Z" fill="url(#sg)"/>
+<path d="M92 205 L38 168 M208 205 L262 168" stroke="#74502e" stroke-width="6" stroke-linecap="round"/>
+<circle cx="150" cy="238" r="62" fill="url(#b1)"/><circle cx="150" cy="160" r="46" fill="url(#b1)"/><circle cx="150" cy="96" r="32" fill="url(#b1)"/>
+<g fill="#1f2433"><circle cx="150" cy="140" r="4"/><circle cx="150" cy="160" r="4"/><circle cx="150" cy="180" r="4"/><circle cx="139" cy="90" r="3.6"/><circle cx="161" cy="90" r="3.6"/></g>
+<path d="M150 98 L184 106 L150 112Z" fill="#ff8c1a"/></svg></div></div></section>
+
+<section class="ctr"><h2>More on the way.</h2><p class="sub">The prototype does snow and snowmen. These are planned next.</p>
+<div class="chips"><span>Snow day</span><span>Windows version</span><span>Other weather</span></div></section>
+
+<section id="download" class="ctr"><h2>Download Snowlight.</h2><p class="sub">Pick your system. Each download goes live here when it is ready.</p>
+<div class="dl-grid">
+<article class="dl" id="dl-dmg" data-os="Mac"><h3>Snowlight for Mac</h3><p class="req">macOS 15 or later. Apple Silicon and Intel.</p><a class="btn" id="btn-dmg" aria-disabled="true">Coming soon</a><p class="fine" id="info-dmg">A .dmg disk image. Open it and drag Snowlight to Applications.</p><p class="fine">If macOS blocks the first launch, right-click Snowlight and choose Open.</p></article>
+<article class="dl" id="dl-exe" data-os="Win"><h3>Snowlight for Windows</h3><p class="req">Windows 10 or later. Not built yet.</p><a class="btn" id="btn-exe" aria-disabled="true">Planned</a><p class="fine" id="info-exe">An .exe installer. Windows may show a SmartScreen warning until the app is signed.</p></article>
+</div><p class="fine" style="margin-top:22px">Prefer to build it? Open the project folder in Terminal and run <code>swift run</code>.</p></section>
+
+<section id="faq"><h2 class="ctr">Questions</h2><p class="sub ctr">Short answers.</p>
+<details><summary>Will it block my clicks?</summary><p>No. Clicks pass through to whatever is underneath. The snow only catches the mouse while your pointer is over a flake, a snowball or a snowman. Piles need Option held, so they never get in the way of the Dock.</p></details>
+<details><summary>How do I turn it off?</summary><p>Click the snowflake in the menu bar and choose Turn Snow Off. The snow hides completely and the app keeps running, so you can switch it back on any time. The same menu sets how much snow falls and can sweep it all away.</p></details>
+<details><summary>What happens when I maximize or fullscreen a window?</summary><p>The snow switches off completely and the app keeps running quietly. When no window fills the screen again, the snow comes back.</p></details>
+<details><summary>How do I make a snowman?</summary><p>Hold Option and drag on a pile to scoop a snowball. Roll it through more snow to grow it. Make three, each smaller than the one below, and drop them on top of each other.</p></details>
+<details><summary>Does it work on more than one display?</summary><p>Not yet. The prototype covers your main display only.</p></details>
+<details><summary>Is there a Windows version?</summary><p>It is planned, but there is no build yet. The Windows download above will turn on when there is one.</p></details></section>
+
+<footer><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 V34 Q60 6 130 30 T270 26 T410 34 T560 20 T700 32 T850 22 T1000 34 T1200 24 V60Z" fill="#eaf4ff"/></svg><div class="bg"></div>© 2026 Snowlight. Made with ❄️ in Santa Ana, California</footer>
+
+<script src="js/config.js"></script>
+<script src="js/downloads.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/snow.js"></script>
+</body></html>
